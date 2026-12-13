@@ -14,17 +14,25 @@ export function validateProjectRecords(projects) {
     if (!project.name || !project.summary || !Array.isArray(project.sections) || project.sections.length === 0) throw new Error(`Incomplete project content: ${project.slug}`);
   }
   for (const project of projects) {
+    const relatedSlugs = new Set();
     for (const related of project.relatedProjectSlugs ?? []) {
-      if (!slugs.has(related)) throw new Error(`Broken project relationship: ${project.slug} -> ${related}`);
+      if (!slugs.has(related) || related === project.slug || relatedSlugs.has(related)) {
+        throw new Error(`Broken project relationship: ${project.slug} -> ${related}`);
+      }
+      relatedSlugs.add(related);
     }
   }
   return projects;
 }
 
-export function loadProjects(fileUrl = new URL("../content/projects.ts", import.meta.url)) {
+export function loadContent(fileUrl) {
   const source = fs.readFileSync(fileUrl, "utf8");
   const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const sandboxModule = { exports: {} };
   vm.runInNewContext(output, { module: sandboxModule, exports: sandboxModule.exports }, { filename: fileUrl.pathname });
-  return sandboxModule.exports.projects;
+  return sandboxModule.exports;
+}
+
+export function loadProjects(fileUrl = new URL("../content/projects.ts", import.meta.url)) {
+  return loadContent(fileUrl).projects;
 }

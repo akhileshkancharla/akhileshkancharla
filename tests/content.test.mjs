@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import { loadProjects, validateProjectRecords } from "../scripts/content-validator.mjs";
 
 test("committed project content is valid", () => {
-  assert.equal(validateProjectRecords(loadProjects()).length, 3);
+  const projects = validateProjectRecords(loadProjects());
+  assert.equal(projects.length, 12);
+  for (const slug of ["intelligent-dead-reckoning", "dam-break-inundation"]) {
+    assert.equal(projects.find((project) => project.slug === slug)?.status, "complete");
+  }
 });
 
 test("duplicate slugs are rejected", () => {

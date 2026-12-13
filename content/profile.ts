@@ -1,14 +1,11 @@
 export const profile = {
   name: "Akhilesh Kancharla",
-  positioning: "Machine Learning · Applied AI · Systems",
-  introduction:
-    "I work across machine learning, computer vision, data pipelines, and the engineering systems that make experimental work reliable and useful.",
-  about:
-    "I am a computer science and data science student focused on building dependable ML systems—from model development and evaluation to the data and application layers around them. I am especially interested in image restoration, reliable AI, structured data extraction, and sensor-driven systems.",
+  positioning: "AI Engineering · Machine Learning · Systems",
+  introduction: "I build machine learning systems and the data pipelines, evaluation tools, and applications that make them usable.",
+  about: "Studying computer science at MGIT and data science at IIT Madras has shaped how I approach engineering. I moved from numerical methods and statistical experiments into computer vision and institutional data systems. Work on semiconductor images and academic records taught me to make the data, assumptions, and failure cases visible alongside the results.",
   email: "akhileshkancharla5@gmail.com",
   location: "Hyderabad, India",
-  availability:
-    "Open to ML internships, research collaborations, and technically ambitious project work.",
+  availability: "Open to AI engineering internships, research collaborations, and applied machine learning projects.",
   social: {
     github: "https://github.com/akhileshkancharla",
     linkedin: "https://www.linkedin.com/in/akhileshkancharla/",
@@ -18,7 +15,6 @@ export const profile = {
 
 export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://akhileshkancharla.pages.dev",
-  title: "Akhilesh Kancharla — Machine Learning, Applied AI & Systems",
-  description:
-    "Portfolio of Akhilesh Kancharla: machine learning, computer vision, data systems, research, and engineering case studies.",
+  title: "Akhilesh Kancharla — AI Engineering, Machine Learning & Systems",
+  description: "AI engineering, applied machine learning, and systems work by Akhilesh Kancharla, including research, engineering case studies, and a résumé.",
 } as const;

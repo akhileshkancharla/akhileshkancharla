@@ -12,7 +12,6 @@ export type Project = {
   slug: string;
   name: string;
   eyebrow: string;
-  featured: boolean;
   status: ProjectStatus;
   summary: string;
   thesis: string;
@@ -33,19 +32,29 @@ export type ResearchItem = {
   summary: string;
   collaborators?: string[];
   link?: string;
+  paperPdf?: string;
+  projectSlug?: string;
+};
+
+export type Certification = {
+  name: string;
+  issuer: string;
+  detail: string;
+  verificationUrl?: string;
+  learning?: string;
+};
+
+export type Achievement = {
+  slug: string;
+  title: string;
+  description: string;
+  projectSlug?: string;
 };
 
 export type TimelineItem = {
   organization: string;
   role: string;
-  period: string;
-  description: string;
-  highlights?: string[];
-};
-
-export type LeadershipItem = {
-  organization: string;
-  role: string;
   period?: string;
   description: string;
+  highlights?: string[];
 };
